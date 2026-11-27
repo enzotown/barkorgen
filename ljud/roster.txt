@@ -1,0 +1,15 @@
+Sortera bären i korgarna!
+Nu plockar vi bär igen!
+Oj, korgen blev full!
+Fler bär i busken!
+Bärkorgen är full! Mums, vad gott!
+Leka fritt! Tryck i busken så kommer det bär.
+blåbär
+lingon
+hjortron
+blåbäret
+lingonet
+hjortronet
+Nej, blåbäret ska i blåbärskorgen.
+Nej, lingonet ska i lingonkorgen.
+Nej, hjortronet ska i hjortronkorgen.
