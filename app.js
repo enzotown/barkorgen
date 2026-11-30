@@ -183,7 +183,7 @@ function layout() {
   L.friY = L.againY;
 
   const bubW = Math.min(W * 0.74, 720);
-  L.bubble = { x: W * 0.5 - bubW / 2, y: H * 0.028, w: bubW, h: clamp(H * 0.075, 50, 82) };
+  L.bubble = { x: Math.max(84, W * 0.5 - bubW / 2), y: H * 0.028, w: bubW, h: clamp(H * 0.075, 50, 82) };
 }
 
 /* ---------------- bären ---------------- */
