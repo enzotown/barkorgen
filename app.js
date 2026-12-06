@@ -4,6 +4,9 @@
    och en lysande ledtråd, och korgen fylls alltid till slut. */
 'use strict';
 
+// Skolappar's snippet (kotten.js from skolappar.org): rounds for a teacher's class mode
+const report = (name, value) => window.skolappar?.event(name, value);
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const live = document.getElementById('sr');
@@ -49,6 +52,7 @@ const G = {
   t: 0, last: 0,
   omgang: 0, berries: [], drag: null, nextId: 1,
   wrongT: 0, shakeK: -1, glowT: 0, glowTyp: null, fel: {},
+  felBär: 0,            // berries that went to a wrong basket first (for the round's result)
   sparks: [], confetti: [], stars: 0, klarT: 0,
   mening: '', saidAt: -9, idle: 0,
   pendingT: 0, pendingFn: null,
@@ -232,9 +236,10 @@ function startSpel(första) {
   G.screen = 'spel';
   G.omgang = 0; G.stars = 0; G.klarT = 0;
   G.sparks = []; G.confetti = []; G.pendingT = 0; G.pendingFn = null;
-  G.glowT = 0; G.glowTyp = null; G.shakeK = -1; G.wrongT = 0;
+  G.glowT = 0; G.glowTyp = null; G.shakeK = -1; G.wrongT = 0; G.felBär = 0;
   nyaBär(PER_RUNDA);
   G.mening = '';
+  report('round_start');   // a round = one game, until the baskets are full
   say(första ? 'Sortera bären i korgarna!' : 'Nu plockar vi bär igen!', true);
 }
 
@@ -750,6 +755,8 @@ function släpp(b, punkt) {
     G.wrongT = 0.65;
     G.shakeK = k;
     sfx.wrong();
+    if (!G.fel[b.id]) G.felBär++;
+    report('hint');
     G.fel[b.id] = (G.fel[b.id] || 0) + 1;
     say('Nej, ' + TYP[b.typ].best + ' ska i ' + TYP[b.typ].korg + '.');
     if (G.fel[b.id] >= 2) { G.glowTyp = b.typ; G.glowT = 6; }
@@ -765,6 +772,9 @@ function nästaOmgång() {
     G.screen = 'klar';
     G.klarT = 0;
     G.stars = 3;
+    /* the share of the game's berries that went to the right basket at the first try */
+    const alla = RUNDOR * PER_RUNDA;
+    report('round_done', Math.round(100 * (alla - G.felBär) / alla));
     konfetti();
     sfx.win();
     say('Bärkorgen är full! Mums, vad gott!', true);
